@@ -111,7 +111,7 @@ PROMPT;
     }
 
     $apiResponse = json_decode($response, true);
-    $content = trim($apiResponse['content'][0]['text'] ?? '');
+    $content = trim(implode('', array_map(fn($b) => $b['text'] ?? '', array_filter($apiResponse['content'] ?? [], fn($b) => ($b['type'] ?? '') === 'text'))));
 
     if (empty($content)) {
         throw new Exception("Reponse vide de l'API");
