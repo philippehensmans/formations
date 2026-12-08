@@ -1,5 +1,8 @@
 .DS_Store
 */data/
 data/
-ai-config.php
-auth-config.php
+# Configurations contenant des secrets (cles API) : toutes les variantes,
+# y compris les copies et sauvegardes, ne doivent jamais etre commitees
+ai-config*
+auth-config*
+!ai-config.example.php

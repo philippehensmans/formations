@@ -45,7 +45,7 @@ $checkpointTypes = getCheckpointTypes();
 $hasContent = !empty(trim($analyse['nom_projet'] ?? '')) || !empty($objectifsData) || !empty($phasesData);
 
 // Check if AI config exists
-$aiConfigPath = __DIR__ . '/../ai-config.php';
+$aiConfigPath = getenv('AI_CONFIG_PATH') ?: __DIR__ . '/../ai-config.php';
 $hasAiConfig = file_exists($aiConfigPath);
 if ($hasAiConfig) {
     require_once $aiConfigPath;

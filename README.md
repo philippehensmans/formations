@@ -140,6 +140,11 @@ define('ANTHROPIC_MAX_TOKENS', 4096);                // Tokens max par reponse
 ```
 
 > Le fichier `ai-config.php` est dans `.gitignore` et ne sera jamais commite.
+>
+> **Securite** : `ai-config.php` contient une cle secrete. Il ne doit pas etre accessible depuis le web.
+> - Le `.htaccess` a la racine bloque l'acces direct aux `ai-config*.php` et aux sauvegardes (Apache).
+> - Recommandation : placer le fichier **hors du dossier web** et indiquer son chemin via la variable d'environnement `AI_CONFIG_PATH` (par exemple dans la configuration d'Apache : `SetEnv AI_CONFIG_PATH /var/secrets/ai-config.php`).
+> - Ne jamais creer de copie ou de sauvegarde de ce fichier dans le dossier du projet.
 
 ### 6. Premier acces
 
