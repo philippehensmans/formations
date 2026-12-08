@@ -6,7 +6,7 @@
 require_once __DIR__ . '/../config.php';
 header('Content-Type: application/json; charset=utf-8');
 
-$aiConfigPath = __DIR__ . '/../../ai-config.php';
+$aiConfigPath = getenv('AI_CONFIG_PATH') ?: __DIR__ . '/../../ai-config.php';
 if (!file_exists($aiConfigPath)) {
     http_response_code(500);
     echo json_encode(['error' => 'Configuration IA manquante. Copiez ai-config.example.php en ai-config.php et ajoutez votre clé API.']);

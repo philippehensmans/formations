@@ -5,7 +5,7 @@
  */
 require_once __DIR__ . '/../config.php';
 
-$aiConfigPath = __DIR__ . '/../../ai-config.php';
+$aiConfigPath = getenv('AI_CONFIG_PATH') ?: __DIR__ . '/../../ai-config.php';
 if (!file_exists($aiConfigPath)) {
     http_response_code(500);
     header('Content-Type: application/json');

@@ -1,0 +1,28 @@
+# Protection des fichiers de configuration sensibles (cles API, mots de passe)
+# Ces fichiers sont inclus par PHP cote serveur : ils ne doivent JAMAIS etre
+# telecharges directement par un navigateur, meme en cas de copie/sauvegarde.
+
+# Apache 2.4+
+<FilesMatch "^(ai-config|auth-config).*\.(php|json|bak|old|orig|save|swp|tmp|txt)$|~$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Fichiers caches / editeurs / sauvegardes en general
+<FilesMatch "(^\.|\.(bak|swp|swo|orig|old|sql|log)$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Pas de listing des repertoires
+Options -Indexes
