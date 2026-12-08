@@ -147,7 +147,7 @@ if ($httpCode !== 200) {
 }
 
 $apiResponse = json_decode($response, true);
-$content = $apiResponse['content'][0]['text'] ?? '';
+$content = implode('', array_map(fn($b) => $b['text'] ?? '', array_filter($apiResponse['content'] ?? [], fn($b) => ($b['type'] ?? '') === 'text')));
 
 // Extraire le JSON de la reponse (au cas ou il y a du texte autour)
 $jsonMatch = $content;

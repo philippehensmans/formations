@@ -218,7 +218,7 @@ if ($httpCode !== 200) {
 }
 
 $apiResponse = json_decode($response, true);
-$content = $apiResponse['content'][0]['text'] ?? '';
+$content = implode('', array_map(fn($b) => $b['text'] ?? '', array_filter($apiResponse['content'] ?? [], fn($b) => ($b['type'] ?? '') === 'text')));
 
 if (empty($content)) {
     http_response_code(500);

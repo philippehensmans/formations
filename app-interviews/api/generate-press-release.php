@@ -147,7 +147,7 @@ if ($httpCode !== 200) {
 }
 
 $api = json_decode($response, true);
-$text = $api['content'][0]['text'] ?? '';
+$text = implode('', array_map(fn($b) => $b['text'] ?? '', array_filter($api['content'] ?? [], fn($b) => ($b['type'] ?? '') === 'text')));
 if ($text === '') { http_response_code(500); echo json_encode(['error' => 'Réponse vide de l\'API']); exit; }
 
 // Nettoyer : enlever ```json ... ``` si présent
